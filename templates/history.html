@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadFinder | Search History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">L</div>
+            <div>
+                <h2>LeadFinder</h2>
+                <small>BUSINESS INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}" class="nav-link">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('dashboard') }}" class="nav-link">
+                <span>⌕</span> Find Leads
+            </a>
+
+            <a href="{{ url_for('history') }}" class="nav-link active">
+                <span>◷</span> Search History
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">LF</div>
+                <div>
+                    <strong>LeadFinder</strong>
+                    <small>Workspace</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace / Search History</span>
+                <h1>Search History</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-dot"></span>
+                <span>System Online</span>
+            </div>
+        </header>
+
+
+        <section class="welcome-section">
+            <div>
+                <h2>Your previous searches</h2>
+                <p>Review business categories, locations and search results from previous sessions.</p>
+            </div>
+
+            <a href="{{ url_for('dashboard') }}" class="export-button">
+                + New Search
+            </a>
+        </section>
+
+
+        <section class="results-card">
+
+            <div class="results-heading">
+                <div>
+                    <h2>Search Records</h2>
+                    <p>
+                        {% if records %}
+                            {{ records|length }} previous searches recorded.
+                        {% else %}
+                            No previous searches recorded yet.
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+
+
+            {% if records %}
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>DATE</th>
+                            <th>TIME</th>
+                            <th>CATEGORY</th>
+                            <th>LOCATION</th>
+                            <th>REQUESTED</th>
+                            <th>FOUND</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for record in records|reverse %}
+                        <tr>
+                            <td>{{ record.Date }}</td>
+                            <td>{{ record.Time }}</td>
+                            <td><strong>{{ record.Category }}</strong></td>
+                            <td>{{ record.Location }}</td>
+                            <td>{{ record["Businesses Requested"] }}</td>
+                            <td>{{ record["Businesses Found"] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-state">
+                <div class="empty-icon">◷</div>
+                <h2>No search history yet</h2>
+                <p>Your previous searches will appear here after you use the application.</p>
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <footer>
+            <span>LeadFinder Business Intelligence</span>
+            <span>Portfolio Demonstration Project</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadFinder | Business Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">L</div>
+            <div>
+                <h2>LeadFinder</h2>
+                <small>BUSINESS INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <p class="nav-heading">WORKSPACE</p>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="{{ url_for('dashboard') }}" class="nav-link">
+                <span>⌕</span> Find Leads
+            </a>
+
+            <a href="{{ url_for('history') }}" class="nav-link">
+                <span>◷</span> Search History
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="avatar">LF</div>
+                <div>
+                    <strong>LeadFinder</strong>
+                    <small>Workspace</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace / Dashboard</span>
+                <h1>Business Lead Dashboard</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-dot"></span>
+                <span>System Online</span>
+            </div>
+        </header>
+
+
+        <section class="welcome-section">
+            <div>
+                <h2>Discover business opportunities.</h2>
+                <p>Find, organise and manage business prospects from one workspace.</p>
+            </div>
+
+            <div class="demo-label">DEMO MODE</div>
+        </section>
+
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">⌕</div>
+                <p>Latest Search Results</p>
+                <h2>{{ businesses|length if businesses else 0 }}</h2>
+                <small>Businesses in current search</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">⌖</div>
+                <p>Search Location</p>
+                <h2 class="stat-text">{{ location if location else "Not selected" }}</h2>
+                <small>Current search area</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">▤</div>
+                <p>Business Category</p>
+                <h2 class="stat-text">{{ category if category else "Not selected" }}</h2>
+                <small>Current search category</small>
+            </div>
+
+        </section>
+
+
+        <section class="search-card" id="find-leads">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Find Business Leads</h2>
+                    <p>Enter your search details below to generate a business list.</p>
+                </div>
+
+                <span class="search-icon">⌕</span>
+            </div>
+
+            <form action="{{ url_for('search') }}" method="POST">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="category">Business Category</label>
+                        <input
+                            type="text"
+                            id="category"
+                            name="category"
+                            placeholder="e.g. Restaurants, Hotels, Salons"
+                            value="{{ category or '' }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="e.g. Eldoret, Nairobi"
+                            value="{{ location or '' }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="limit">Number of Results</label>
+                        <select id="limit" name="limit">
+                            <option value="5">5 businesses</option>
+                            <option value="10" selected>10 businesses</option>
+                            <option value="15">15 businesses</option>
+                            <option value="20">20 businesses</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="search-button">
+                    Search Businesses <span>→</span>
+                </button>
+
+            </form>
+
+        </section>
+
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category_type, message in messages %}
+                    <div class="alert {{ category_type }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+
+        {% if businesses %}
+
+        <section class="results-card">
+
+            <div class="results-heading">
+                <div>
+                    <h2>Search Results</h2>
+                    <p>
+                        {{ businesses|length }} businesses found for
+                        {{ category }} in {{ location }}.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('export') }}" class="export-button">
+                    ↓ Export to Excel
+                </a>
+            </div>
+
+            {% if demo_mode %}
+                <div class="demo-notice">
+                    These are fictional sample records for demonstration.
+                    They are not actual Google Maps listings.
+                </div>
+            {% endif %}
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>BUSINESS NAME</th>
+                            <th>ADDRESS</th>
+                            <th>PHONE</th>
+                            <th>WEBSITE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for business in businesses %}
+                        <tr>
+                            <td>
+                                <strong>
+                                    {{ business.displayName.text if business.displayName is mapping else business.displayName }}
+                                </strong>
+                            </td>
+                            <td>{{ business.formattedAddress or "Not available" }}</td>
+                            <td>{{ business.nationalPhoneNumber or "Not available" }}</td>
+                            <td>{{ business.websiteUri or "Not available" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        {% else %}
+
+        <section class="empty-state">
+            <div class="empty-icon">⌕</div>
+            <h2>Your business results will appear here</h2>
+            <p>Start by entering a business category and location above.</p>
+        </section>
+
+        {% endif %}
+
+
+        <footer>
+            <span>LeadFinder Business Intelligence</span>
+            <span>Portfolio Demonstration Project</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

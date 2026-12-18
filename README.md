@@ -1,102 +1,86 @@
 
-# Google Maps Lead Generator
+# LeadFinder – Business Lead Generator
 
-A Python-based business lead generation application that allows users to search for businesses by category and location, view search results, maintain search history, and export reports into professionally formatted Excel spreadsheets.
+LeadFinder is a browser-based business prospecting application designed to help users search, organise, review and export business leads.
 
 ## Features
 
+- Modern browser-based dashboard.
 - Search businesses by category and location.
-- Select the number of requested results (1–20).
-- Display business names and addresses.
-- Export business information into Excel.
-- Generate timestamped Excel reports.
-- Maintain previous search history.
-- Validate user input.
-- Handle API and network errors.
-- Offline demonstration mode with fictional sample records.
+- Choose between 1 and 20 search results.
+- View business names, addresses, phone numbers and websites.
+- Export search results to Excel.
+- View previous searches in Search History.
+- Responsive interface.
+
+## Demo Mode
+
+The current version runs in demonstration mode using fictional sample business records.
+
+These records are for testing and portfolio demonstrations. They are not actual Google Maps listings.
+
+Live Google Places API integration is not enabled in this version.
 
 ## Technologies Used
 
 - Python
-- Google Places API
-- Requests
+- Flask
+- HTML
+- CSS
+- Google Places API integration (prepared, not currently active)
 - OpenPyXL
-- Python-dotenv
+- CSV
 
 ## Installation
 
-Clone or download this repository.
-
-Install the required dependencies:
+1. Clone or download this repository.
+2. Open the project folder in your terminal.
+3. Install the dependencies:
 
 ```bash
 py -m pip install -r requirements.txt
 ```
 
-## Configuration
-
-The application currently runs in offline demonstration mode.
-
-For optional Google Places API integration:
-
-1. Create a Google Cloud project.
-2. Enable the Places API (New).
-3. Configure an eligible billing account.
-4. Create an API key.
-5. Create a `.env` file in the project directory.
-
-Add:
-
-```text
-GOOGLE_MAPS_API_KEY=your_api_key_here
-```
-
-Keep your API key private. Never upload your `.env` file to GitHub.
-
-Live API usage may incur charges. Check Google's current pricing before enabling live searches.
-
-## Running the Application
-
-Start the application:
+4. Start the application:
 
 ```bash
-py main.py
+py app.py
 ```
 
-Follow the menu instructions to search for businesses or view previous searches.
+5. Open your browser and visit:
 
-## Generated Files
+```text
+http://127.0.0.1:5000
+```
 
-- Excel reports are saved in the `reports/` folder.
-- Search history is saved in `search_history.csv`.
+## Project Structure
 
-Generated files and private configuration are excluded from GitHub.
+```text
+Google_Maps_Lead_Generator/
+│
+├── app.py
+├── main.py
+├── google_maps.py
+├── export.py
+├── history.py
+├── requirements.txt
+├── README.md
+│
+├── templates/
+│   ├── index.html
+│   └── history.html
+│
+├── static/
+│   └── css/
+│       └── style.css
+│
+└── reports/
+```
 
-## Demonstration Mode
+## Purpose
 
-The application includes fictional sample business records for offline demonstrations.
+LeadFinder demonstrates how business prospecting workflows can be organised through a simple web application, with downloadable Excel reports and searchable history.
 
-These records are examples only and are not actual Google Maps business listings.
+## Project Status
 
-## Development Status
-
-The following features have been implemented and tested in demonstration mode:
-
-- Business search interface.
-- Input validation.
-- Search history storage and display.
-- Excel report generation.
-- Timestamped report files.
-
-Google Places API integration has been added but live API retrieval has not yet been verified.
-
-## Future Improvements
-
-- Retrieve additional business contact information.
-- Improve live API search functionality.
-- Add more advanced filtering options.
-- Improve reporting and lead management.
-
-## License
-
-No license has been specified yet.
+Portfolio demonstration version. Live API functionality and public deployment are not yet enabled.
