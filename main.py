@@ -48,16 +48,11 @@ def search_for_businesses():
         businesses = [
             {
                 "displayName": {
-                    "text": f"Sample {category.title()} Business 1"
-                },
-                "formattedAddress": f"Example location: {location}"
-            },
-            {
-                "displayName": {
-                    "text": f"Sample {category.title()} Business 2"
+                    "text": f"Sample {category.title()} Business {index}"
                 },
                 "formattedAddress": f"Example location: {location}"
             }
+            for index in range(1, limit + 1)
         ]
 
     save_search_history(category, location, limit, len(businesses))
