@@ -1,6 +1,8 @@
 
 # LeadFinder – Business Lead Generator
 
+![LeadFinder Dashboard](screenshots/leadfinder_dashboard.png)
+
 LeadFinder is a browser-based business prospecting application designed to help users search, organise, review and export business leads.
 
 ## Features
